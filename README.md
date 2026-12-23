@@ -1,36 +1,46 @@
 # Krazy Pugilists
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+A 2D fighting game for two players sharing one keyboard. Pick a fighter, then
+move, block and attack until one player's health runs out.
 
-This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
+Original version: [Java-OOP-PC-Fighting-Game](https://github.com/stelmirachi/Java-OOP-PC-Fighting-Game)
 
-## Platforms
+## Status 
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
-- `teavm`: Web backend that supports most JVM languages.
+In development. The features above describe the game I'm building towards; the
+current version is the project foundation.
 
-## Gradle
+This is a from-scratch rebuild of a university group project, where I wrote most
+of the original JavaFX code. I'm rebuilding it in libGDX to fix its design
+problems, such as movement speed that depended on frame rate, and to make it
+playable in the browser as well as on desktop
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+## Tech stack
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `teavm:build`: builds the JavaScript application into the build/dist/webapp folder.
-- `teavm:run`: serves the JavaScript application at http://localhost:8080 via a local Jetty server.
-- `test`: runs unit tests (if any).
+- Java 17
+- libGDX (desktop: LWJGL3, web: TeaVM)
+- Gradle
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+## How to run
+
+Requires JDK 21.
+
+Desktop:
+
+```
+./gradlew lwjgl3:run
+```
+
+Browser, then open http://localhost:8080:
+
+```
+./gradlew teavm:gdx_teavm_web_js_run
+```
+
+On Windows, use `.\gradlew.bat` instead of `./gradlew`.
+
+## Project structure
+
+- `core`: game logic and rendering shared by every platform
+- `lwjgl3`: desktop launcher for Windows, macOS and Linux
+- `teavm`: web launcher that compiles the game to run in the browser
