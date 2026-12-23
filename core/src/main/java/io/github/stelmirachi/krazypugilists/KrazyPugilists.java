@@ -9,6 +9,8 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class KrazyPugilists extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture image;
+        
+    private final float x = 100f;
 
     @Override
     public void create() {
@@ -20,7 +22,7 @@ public class KrazyPugilists extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         batch.begin();
-        batch.draw(image, 140, 210);
+        batch.draw(image, x, 210);
         batch.end();
     }
 
