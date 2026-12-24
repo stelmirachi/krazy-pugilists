@@ -13,11 +13,15 @@ public class KrazyPugilists extends ApplicationAdapter {
     private static final float STEP = 1f / 60f;
     /** Longest frame we simulate, in seconds, so a freeze can't cause a huge jump. */
     private static final float MAX_FRAME_TIME = 0.25f;
+    private static final float WORLD_WIDTH = 900f;
+    /** Height of the floor above the bottom of the window, in pixels. */
+    private static final float FLOOR_Y = 50f;
 
     private SpriteBatch batch;
     private Texture image;
 
-    private final Fighter fighter = new Fighter(100f);
+    private final Fighter player1 = new Fighter(100f, WORLD_WIDTH);
+    private final Fighter player2 = new Fighter(600f, WORLD_WIDTH);
     /** Elapsed time that has not been simulated yet, in seconds. */
     private float accumulator = 0f;
 
@@ -37,15 +41,15 @@ public class KrazyPugilists extends ApplicationAdapter {
 
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
         batch.begin();
-        batch.draw(image, fighter.getX(), 210);
+        batch.draw(image, player1.getX(), FLOOR_Y, Fighter.WIDTH, Fighter.HEIGHT);
+        batch.draw(image, player2.getX(), FLOOR_Y, Fighter.WIDTH, Fighter.HEIGHT);
         batch.end();
     }
 
     /** Advances the game by one fixed step. Changes state only; never draws. */
     private void update(float step) {
-        boolean left = Gdx.input.isKeyPressed(Input.Keys.A);
-        boolean right = Gdx.input.isKeyPressed(Input.Keys.D);
-        fighter.update(step, left, right);
+        player1.update(step, Gdx.input.isKeyPressed(Input.Keys.A), Gdx.input.isKeyPressed(Input.Keys.D));
+        player2.update(step, Gdx.input.isKeyPressed(Input.Keys.J), Gdx.input.isKeyPressed(Input.Keys.L));
     }
 
     @Override
